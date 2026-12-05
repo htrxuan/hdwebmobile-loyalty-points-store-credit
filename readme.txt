@@ -5,7 +5,7 @@ Tags: loyalty points, store credit, rewards program, customer loyalty, points sy
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -84,6 +84,9 @@ Under WooCommerce > HDWebmobile > Loyalty Points, an admin can grant or deduct p
 3. The admin settings, manual adjustment, and recent-activity ledger under WooCommerce > HDWebmobile.
 
 == Changelog ==
+
+= 1.0.3 =
+* Improved: on the WooCommerce > HDWebmobile page, other HDWebmobile plugins that are on WordPress.org open WordPress's own plugin details window, where they can be installed. Plugins that are installed but inactive can be activated from their card.
 
 = 1.0.2 =
 * Declares compatibility with the WooCommerce Cart and Checkout blocks.
