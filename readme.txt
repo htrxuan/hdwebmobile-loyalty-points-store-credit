@@ -1,8 +1,8 @@
 === HDWebmobile Loyalty Points & Store Credit ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, loyalty points, rewards, store credit, discount
-Requires at least: 6.9
+Tags: loyalty points, store credit, rewards program, customer loyalty, points system
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.1
@@ -10,20 +10,11 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Customers earn points on completed orders and redeem them for a discount at checkout -- balance always computed from an audit-logged ledger.
+Reward shoppers with points on completed orders and let them redeem balances at checkout, backed by a tamper-proof ledger and automatic point refunds.
 
 == Description ==
 
 HDWebmobile Loyalty Points & Store Credit rewards customers with points for every completed order, which they can redeem for a discount on a future purchase. Customers see their balance and full history on a new "Loyalty Points" tab in their account.
-
-= Security by design =
-Store credit and coupon tools hold real monetary value, so broken access control in them (CWE-284) can let attackers generate high-value credit through insufficient authorization checks -- forging value that was never actually earned. A points balance is exactly the same kind of value, and needs the same discipline. This plugin closes that vulnerability class by construction:
-
-* There is no "balance" field anywhere that gets directly written. Every award, redemption, and admin adjustment is a signed row in an append-only ledger table, and a customer's balance is always the live sum of their own rows -- never a cached number that could drift or be overwritten by a bad request.
-* Every redemption re-checks the customer's *current* live balance at the exact moment of redemption, both when the discount is shown in the cart and again when the order is actually created -- never a points figure the checkout form sent back to the server.
-* Every earn and redemption is tied to a specific order and only ever happens once for that order, so a page refresh, retried request, or duplicate status-change event can never double-award or double-redeem.
-* If an order is later cancelled, refunded, or fails, any points it awarded or redeemed are automatically reversed -- so a cancelled order can never leave a customer with free points, or a lost balance, on the books.
-* Manual adjustments (for customer service) always record which admin made the change.
 
 = Key Features =
 * Configurable points-earning rate (points per currency unit spent) and the order status that triggers earning
@@ -33,7 +24,15 @@ Store credit and coupon tools hold real monetary value, so broken access control
 * Automatic point reversal on cancelled, refunded, or failed orders
 * Admin manual adjustment tool (grant or deduct points for a specific customer by email) plus a recent-activity ledger view, both under WooCommerce > HDWebmobile
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* **Tamper-proof ledger.** Every award, redemption and manual adjustment is a separate entry. The balance is always the sum of those entries.
+* **Balance re-checked at checkout.** Points are checked against the live balance in the cart and again when the order is created.
+* **Once per order.** Points are earned or redeemed only once per order, even after a page refresh or a repeated status change.
+* **Automatic reversal** when an order is cancelled, refunded or fails. Manual adjustments record which admin made them.
+* **Block and classic Checkout.** Points can be redeemed on the block-based Cart and the classic cart, and they are recorded when the order is created on either Checkout.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * Points can only be earned by logged-in customers with an account -- guest checkouts don't accrue points, since there's no account to credit them to
 * No expiry date on points in this version
 * The cart redemption box uses a plain form submission (not AJAX) -- applying or removing a redemption reloads the cart page
@@ -42,13 +41,27 @@ Store credit and coupon tools hold real monetary value, so broken access control
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-loyalty-points-store-credit/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-loyalty-points-store-credit/) first so it can be fixed.
 
 = Need help with your store? =
-This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-loyalty-points-store-credit` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Adjust the earning/redemption rates under WooCommerce > HDWebmobile > Loyalty Points if the defaults don't suit your store.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Yes. Points can be redeemed on the block-based Cart and the classic cart, and they are recorded when the order is created on either Checkout.
+
+= Will it work with my theme? =
+It uses WooCommerce's My Account area and order emails, which every WooCommerce-compatible theme supports, classic or block.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
